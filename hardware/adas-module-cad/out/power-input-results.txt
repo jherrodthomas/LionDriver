@@ -1,0 +1,23 @@
+Pulse                                               input node  5 V conv.  switch   FET  diode A  diode J  F1 A2s
+1: -150 V, 10 ohm, 2 ms, hot diode                   -54..13 V       13 V    13 V   1 V      9.5    0.181   0.021  ok   Schottky blocks 67 V, carries 1 A
+2a: +112 V, 2 ohm, 50 us, hot diode                   13..26 V       25 V    25 V   6 V      0.0    0.000   0.021  ok   Schottky blocks 12 V, carries 26 A
+2a again, worn-out capacitors                         13..48 V       46 V    46 V  30 V      8.5    0.003   0.009  ok   Schottky blocks 33 V, carries 6 A
+3a: -220 V, 50 ohm, 150 ns                           -42..13 V       13 V    13 V   0 V      3.0    0.000   0.000  ok   Schottky blocks 55 V, carries 0 A
+3b: +150 V, 50 ohm, 150 ns                            13..14 V       13 V    13 V   0 V      0.0    0.000   0.000  ok   Schottky blocks 0 V, carries 1 A
+Load dump 35 V, 0.5 ohm, 400 ms, diode at 25 C        13..35 V       34 V    35 V  30 V      0.0    0.000   0.004  ok   Schottky blocks 0 V, carries 1 A
+Load dump 35 V, 0.5 ohm, 400 ms, diode at -40 C       13..35 V       34 V    34 V  29 V      0.2    2.265   0.022  ok   Schottky blocks 0 V, carries 1 A
+Jump start 24 V                                       22..24 V       24 V    24 V  19 V      0.0    0.000   0.007  ok   Schottky blocks 0 V, carries 19 A
+Reversed battery -14 V                              -14..-14 V       13 V    13 V   1 V      0.0    0.000   0.000  ok   Schottky blocks 27 V, carries 0 A
+Limits: 5 V converter 70 V, switch 65 V, FET 60 V, Schottky 100 V, fuse melts at about 1.64 A2s
+
+Dips, voltage at the battery wire when the 5 V rail falls below 4.69 V, the watchdog's highest trip point (relay must be off):
+  about 5.7 V
+  crank level I   8.0 V: 5 V rail 5.0 V, runs; windshield module may switch off
+  crank level II  4.5 V: 5 V rail 3.4 V, chip stays on, relay off; windshield module off
+  crank level IV  6.0 V: 5 V rail 4.9 V, runs; windshield module off
+  full dropout to 0 V: 5 V held for 1.2 ms
+
+Short in the windshield cable: about 108 A, F2 (0.2 A2s) melts in 0.02 ms, safety part holds 1.2 ms
+  loop 0.12 ohm: 108 A, 0.02 ms
+  loop 0.3 ohm: 43 A, 0.11 ms
+  loop 0.6 ohm: 22 A, 0.43 ms

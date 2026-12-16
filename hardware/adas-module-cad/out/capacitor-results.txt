@@ -1,0 +1,16 @@
+Place                                   Printed     Left   Needed
+C10 converter input, normal               10 uF  4.53 uF  2.20 uF  ok   TI LMR36506-Q1, rated value, at 13.5 V
+C10 converter input, jump start           10 uF  2.88 uF  2.20 uF  ok   same, at 24 V
+C40, C41 safety chip bulk, each           10 uF  6.40 uF  4.70 uF  ok   NXP, after tolerance and ageing, at 5 V
+C42 safety chip core input               4.7 uF  2.30 uF  2.20 uF  ok   NXP, same, at 5 V
+C52 safety chip 1.1 V                    4.7 uF  3.17 uF  2.20 uF  ok   NXP, same, at 1.1 V
+C51 safety chip 2.5 V                   0.22 uF  0.15 uF  0.14 uF  ok   NXP, lowest value, at 2.5 V
+C31 watchdog's own supply                 10 uF  6.40 uF  2.20 uF  ok   TI TPS7A16A-Q1, at 5 V
+C85 alarm supply                          10 uF  4.83 uF  2.20 uF  ok   TI TPS7A16A-Q1, at 12 V
+C30, C84 inputs of both, load dump       2.2 uF  0.85 uF  0.10 uF  ok   TI TPS7A16A-Q1, at 35 V
+C80 to C86 alarm memory, each             22 uF 13.63 uF 13.20 uF  ok   alarm.py, at 3.5 V
+
+Coil L1, XGL4020-682: converter limits its current to 1.11 A; the coil has lost 10 % at 1.6 A  ok
+Upstream and protected 5 V capacitors: see watchdog.py, which uses the full curves.
+
+ALL CHECKS PASS

@@ -1,0 +1,8 @@
+5 V rail: 0.31 A average, 0.54 A with all four transceivers driving at once (converter gives 0.6 A)  ok
+Power: 1.5 W on the rail, 1.9 W at the input, 2.3 W of heat in the module
+Chip: 0.93 W, 119 C inside with 85 C air around it (limit 150)  ok
+      with an external transistor for the core: about 95 C at best, 0.7 W moves to the transistor
+Chip: 1.15 W, 146 C inside with 105 C air around it (limit 150)  ok
+      with an external transistor for the core: about 117 C at best, 0.8 W moves to the transistor
+Link by CAN FD at 2 Mbit/s: three completely full buses need 96% of it
+Link by CAN FD at 5 Mbit/s: three completely full buses need 48% of it

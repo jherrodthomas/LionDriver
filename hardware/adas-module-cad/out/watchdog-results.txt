@@ -1,0 +1,40 @@
+Trip limits on the 5 V rail, V (low / nominal / high)
+  U3     5.11 / 5.54 / 5.96
+  U4     5.29 / 5.41 / 5.53
+  W1_OV  5.31 / 5.35 / 5.39
+  W1_UV  4.61 / 4.65 / 4.69
+  converter makes 4.93 to 5.07 V; no trip inside that: ok
+
+U1 shorted, U3 at its highest trip point (5.96 V). Limit for the protected side 6.0 V
+   13.5 V, 0.15 ohm: upstream  15.2 V, protected 5.13 V, cut after    4.6 us  ok
+   13.5 V,  0.6 ohm: upstream  13.5 V, protected 5.17 V, cut after    5.8 us  ok
+     24 V, 0.15 ohm: upstream  28.0 V, protected 5.11 V, cut after    3.0 us  ok
+     24 V,  0.6 ohm: upstream  24.0 V, protected 5.12 V, cut after    3.4 us  ok
+     35 V, 0.15 ohm: upstream  41.6 V, protected 5.11 V, cut after    2.5 us  ok
+     35 V,  0.6 ohm: upstream  35.0 V, protected 5.11 V, cut after    2.7 us  ok
+     47 V, 0.15 ohm: upstream  53.1 V, protected 5.11 V, cut after    2.2 us  ok
+     47 V,  0.6 ohm: upstream  45.1 V, protected 5.11 V, cut after    2.3 us  ok
+      9 V,  5.5 ohm: upstream   8.7 V, protected 5.91 V, cut after  238.0 us  ok
+   13.5 V, 1.25 ohm: upstream  13.5 V, protected 5.36 V, cut after   10.0 us  ok
+   13.5 V,    2 ohm: upstream  13.4 V, protected 5.79 V, cut after   20.9 us  ok
+   13.5 V,    3 ohm: upstream  13.1 V, protected 5.82 V, cut after   32.2 us  ok
+   13.5 V,    5 ohm: upstream  12.1 V, protected 5.87 V, cut after   59.3 us  ok
+     24 V,    5 ohm: upstream  21.4 V, protected 5.80 V, cut after   22.0 us  ok
+     47 V,  4.5 ohm: upstream  43.6 V, protected 5.19 V, cut after    5.3 us  ok
+   13.5 V,   20 ohm: upstream  13.4 V, protected 5.92 V, cut after  798.8 us  ok
+  upstream stays above 5.44 V after the cut, so U3 does not switch on again before U4 latches
+  35 V case with a 4 times finer step: 5.11 V
+  protected peak when a part is missing or different, 13.5 V at 2 ohm and 35 V at 0.15 ohm:
+    no cut-off                      9.88 V  40.01 V
+    no coil LF (20 nH)              5.75 V   5.37 V
+    coil 2.2 uH without the resistor  6.31 V   5.09 V
+    no hybrid capacitor upstream    5.18 V   5.11 V
+    U3's own trip dead, U4 only     8.83 V  40.01 V
+
+Full load switching on or off, coil LF ringing with CDN: 4.78 to 5.15 V. W1 does not trip: ok
+
+Watchdog W1, signal every 10 ms from the 100 Hz safety task
+  too early below 2.22 ms, too late above 23.375 to 31.625 ms
+  one missed signal (20 ms) passes, two missed (30 ms) may trip. Stalled chip to released relay: at most 37 ms (limit 100)  ok
+
+ALL WITHIN LIMITS

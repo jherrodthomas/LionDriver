@@ -1,0 +1,30 @@
+196 parts, 106 nets, 570 connections
+Wiring
+  every net joins at least two pins: ok
+  one driver per net, chip outputs included: ok
+  every open-drain output has a pull-up: ok
+  every supply pin has a capacitor: ok
+  every transistor gate has a resistor or a driver that is never floating: ok
+  every safety chip output that switches something has a safe default: ok
+Voltages, worst case of every fault and pulse in the separate designs
+  143 chip pins within their absolute limit: ok
+  every capacitor rated above the voltage it can see: ok
+    accepted: U1.VOUT above its limit. U1 has already failed when this happens
+  nothing feeds the safety chip while it has no power (10k at least): ok
+Stock camera path
+  relay off: both CAN wires joined, nothing in series: ok
+  ignition passes from car to camera before the fuse: ok
+  no resistor below 1k across the joined bus: ok
+  relay on: both wires apart: ok
+  relay on: camera bus ended with 60 ohm, car bus with nothing, as in comma's box: ok
+What happens in each situation (relay / CAN chips / alarm / windshield)
+  power just came, chip not started: off / listen / silent / off: ok
+  running, not engaged: off / send / silent / on: ok
+  engaged: on / send / silent / on: ok
+  chip hangs with everything on: off / listen / ALARM / on: ok
+  5 V cut off while engaged: off / listen / ALARM / on: ok
+  watchdog's own supply lost while engaged: off / listen / ALARM / off: ok
+  latch stuck on 'allowed', chip says off: off / send / silent / on: ok
+  chip sounds the alarm: off / send / ALARM / on: ok
+
+ALL CHECKS PASS
