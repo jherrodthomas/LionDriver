@@ -1,7 +1,13 @@
-# Hardware design study: safety module and windshield module
+# Hardware design: safety module and windshield module
 
-**Concept work. Not built, not bench-tested, not reviewed. Not for use in a car. Not part of LionDriver's assurance record:** no work product refers to it,
-and it changes no safety requirement.
+**Detailed design in progress. Not built, not bench-tested, not reviewed. Not for use in a car.**
+
+| Module | Status |
+|---|---|
+| Safety module | Detailed design: circuit complete, 196 parts placed, housing fits around them. Next: route the board |
+| Windshield module | Housing only. Computer, cameras, display and fan are not chosen yet |
+
+Not yet part of LionDriver's assurance record: no work product refers to it, and it changes no safety requirement.
 
 | Folder | Content |
 |---|---|

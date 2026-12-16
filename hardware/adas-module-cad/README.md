@@ -1,4 +1,4 @@
-# ADAS modules, layout A: first CAD
+# ADAS modules: housings, circuit and board of the safety module
 
 **Design draft: not built, not tested, not reviewed. Not for use in a car.** The housings are real geometry.
 The safety module holds all 196 parts of its circuit at their real size (see [BOARD-FIT.md](BOARD-FIT.md)). The windshield
