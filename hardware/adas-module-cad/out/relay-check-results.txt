@@ -1,0 +1,54 @@
+Case                                commanded     detected   slowest
+Healthy, stock path                 stock            0/200      0 ms   as expected
+Healthy, intercepting               intercept        0/200      0 ms   as expected
+Both wires stay intercepted         stock          200/200     31 ms   as expected
+CAN high stays intercepted          stock          200/200     31 ms   as expected
+CAN low stays intercepted           stock          200/200     31 ms   as expected
+CAN high contact open               stock          200/200     31 ms   as expected
+CAN low contact open                stock          200/200     31 ms   as expected
+Both wires stay on stock path       intercept      200/200     39 ms   as expected
+CAN high stays on stock path        intercept      200/200     39 ms   as expected
+CAN low stays on stock path         intercept      200/200     39 ms   as expected
+Termination contacts open           intercept        0/200      0 ms   known gap
+Detector dead, stock path           stock            0/200      0 ms   known gap
+Detector dead, intercepting         intercept      200/200     30 ms   as expected
+Detector always on, stock path      stock          200/200     30 ms   as expected
+Detector always on, intercepting    intercept        0/200      0 ms   known gap
+
+Relay does not follow a new command, slowest detection:
+  switch to intercept        60 ms
+  return to stock path       60 ms
+
+Weak stock-path contact, CAN high, share detected:
+      1 ohm     0 %
+      3 ohm     0 %
+      5 ohm     6 %
+     10 ohm    58 %
+     15 ohm   100 %
+     20 ohm    98 %
+     30 ohm   100 %
+     50 ohm    98 %
+    100 ohm    98 %
+    300 ohm    99 %
+   1000 ohm    98 %
+
+Ground offset between camera and car, intercepting and healthy, share of false trips:
+    0 V     0 %
+  0.5 V     0 %
+    1 V     0 %
+  1.5 V     0 %
+    2 V     0 %
+
+Pass-through after 'not joined'
+  both wires apart                  forwarding in 200/200, starts within 30 ms, false stops 0
+  both contacts open, none closed   forwarding in 200/200, starts within 30 ms, false stops 0
+  only CAN high apart               forwarding in 0/200, starts within 0 ms, false stops 0
+  only CAN low apart                forwarding in 0/200, starts within 0 ms, false stops 0
+  relay frees itself                stops within 19 ms; forwarding again in 200/200 if it sticks again
+  both detectors stuck on, no   twin-message guard: wrongly forwards in 200/200
+  both detectors stuck on, with twin-message guard: wrongly forwards in 0/200
+  rattling contact                  starts 3 times, then stays off
+
+Healthy soak: 0 false trips in 2000 runs, 22 minutes of bus time
+
+Silent bus while intercepting: 'unproven' 120 ms after the command

@@ -1,0 +1,14 @@
+  R6      120 ohm   396.8 of 544 mW  ok   one CAN wire shorted to battery, while sending
+  R7      120 ohm   396.8 of 544 mW  ok   one CAN wire shorted to battery, while sending
+  R8      120 ohm   396.8 of 544 mW  ok   one CAN wire shorted to battery, while sending
+  R17      1k ohm     1.0 of 82 mW  ok   charges 33 nF once per start
+  R26     0.1 ohm    29.2 of 824 mW  ok   full 5 V load
+  R81     100 ohm     1.0 of 544 mW  ok   empties 88 uF, 1 mJ each time
+  R89      20 ohm   440.0 of 544 mW  ok   sounder shorted while the alarm is on
+  R101     20 ohm   440.0 of 544 mW  ok   same
+  R96      1k ohm     1.0 of 82 mW  ok   charges 22 nF once per start
+  R97     120 ohm   396.8 of 544 mW  ok   one CAN wire shorted to battery, while sending
+  46 x AC0603: warmest R98 at 59% of its heat limit, highest voltage R20 at 72%  ok
+  20 x AT0603: warmest R15 at 98% of its heat limit, highest voltage R15 at 72%  ok
+
+ALL CHECKS PASS

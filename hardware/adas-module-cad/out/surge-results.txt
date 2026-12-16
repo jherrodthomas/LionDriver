@@ -1,0 +1,19 @@
+ESD curve check at 8 kV: peak 29.8 A, 30 ns 15.8 A, 60 ns 7.9 A (standard: 30, 16, 8)
+
+Pulse                                          diode   CAN wire  detector pin
+ESD contact  8 kV,  1.5 nH to ground                30 A       39 V         3.8 V   first spike 93 V
+ESD contact 15 kV,  1.5 nH to ground                56 A       46 V         3.9 V   first spike 145 V
+ESD contact 25 kV,  1.5 nH to ground                93 A       55 V         4.0 V   first spike 220 V
+ESD contact 15 kV,   10 nH to ground                56 A       57 V         3.9 V   first spike 739 V
+Slow pulse 30 V through 100 nF                  0.0 A       29 V         3.7 V   0.0 us wide, 0 uJ; without diode wire 29 V, pin 3.7 V
+Slow pulse 85 V through 100 nF                  6.6 A       42 V         5.2 V   0.6 us wide, 174 uJ; without diode wire 81 V, pin 9.9 V
+  one rated 8/20 us pulse (5.7 A) is about 5062 uJ
+Just below breakdown, 35.5 V, no limit in time                                 4.6 V
+Limits: wire 58 V (transceiver), detector pin 6 V
+
+One diode fails shorted, relay in the stock path:
+  no fault             messages get through
+  CAN high to ground   messages do not get through
+  CAN low to ground    messages get through
+
+Added load: 2 x 5 pF per wire when joined, 0.6 ns against a 2000 ns bit. Leakage 2 x 50 nA: 0.75 mV on an idle bus.

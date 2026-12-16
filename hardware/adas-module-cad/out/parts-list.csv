@@ -1,0 +1,70 @@
+﻿References,Quantity,Type,Value or function,Order code,Status,Pages,Notes
+J1,1,Chip or plug,"Car harness, 18 way",Molex 501876-1840,Chosen,2,A wire loop in the harness joins 13 and 15. 3 and 5 stay open
+K1,1,Relay,"Relay, 5 V coil, drawn off",TE IM03GR,Chosen,2,Off: camera joined to car
+"R6, R7, R8, R97",4,Resistor,120,Panasonic ERJP08F1200V,Chosen,"2, 10","R6: Only used if a harness joins J1 3 and 5; R7: Ends the camera bus while intercepting; R8: Second end, through the loop J1 13 to 15"
+"Z3, Z4, Z5, Z6",4,Chip or plug,CAN surge diode / Link surge diode,TI ESD2CAN24DBZRQ1,Chosen,"2, 10",
+Q3,1,Transistor,"P-FET, 20 V, small",onsemi NTRV4101PT1G,Chosen,2,"Relay plus side, from the watchdog's latch"
+"R10, R14, R21, R30, R31, R34, R40, R50, R51, R52, R53, R54, R88, R90, R92, R98",16,Resistor,10k,Yageo AC0603FR-0710KL,Chosen,"2, 3, 4, 5, 6, 7, 9, 10",R10: Q3 off by default; R34: Read back without feeding an unpowered chip; R50: Silent while the chip starts; R51: Silent while the chip starts; R52: Silent while the chip starts; R53: Silent while the chip starts; R54: Listen only by default; R88: With R87: 12.0 V; R98: Windshield module has 10k to ground
+"Q5, Q4, Q7, Q6, Q8, Q9, Q10, Q11, Q12",9,Transistor,"N-FET, 60 V, logic level",onsemi 2V7002KT1G,Chosen,"2, 5, 7, 9, 10","Q4: Relay minus side, from the safety chip; Q7: Safety chip switches the windshield off; Q6: Latch set: sending possible; Q9: Latch set: silent; Q10: New. Cuts the reading line when the chip has no power; Q11: Holds the switch off. Needs no other supply; Q12: New. Plug check passed: releases Q11"
+"R11, R12, R13, R20, R32, R33, R35, R36, R37, R38, R82, R100, R99",13,Resistor,100k,Yageo AC0603FR-07100KL,Chosen,"2, 3, 4, 5, 9, 10","R11: All latch users off by default; R12: Q4 off by default; R13: Input voltage, 1 : 11; R20: Either trip pulls this low; R37: Is the own supply alive?"
+"D4, D5, D7, D8, D9",5,Diode,Small diode,onsemi SBAS116LT1G,Chosen,"2, 4, 9",D4: Across the coil; D5: Test line cannot load the divider; D7: Must have low leakage
+F1,1,Fuse,3 A slow,Bel 0685T3000-01,Chosen,3,
+"Z1, Z2",2,Diode,"Surge diode, both directions",ST SM6T39CAY,Chosen,"3, 4",
+"D1, D2, D3, D10",4,Diode,100 V 1 A Schottky,onsemi SBRS81100N,Chosen,"3, 4, 10",D1: Safety branch; D2: Windshield branch; D3: Carries the coil's current after a cut; D10: Cable inductance after switch-off
+"C1, C24",2,Capacitor,47 uF 63 V,Panasonic EEH-ZC1J470V,Chosen,"3, 4",C24: Limits the overshoot when U1 shorts in a pulse
+"C2, C10, C14, C15, C85",5,Capacitor,10 uF 75 V,TDK CGA6P1X7R1N106M250AC,Chosen,"3, 4, 9",
+"C3, C13, C16, C33, C34, C35, C43, C44, C45, C46, C47, C48, C49, C50, C53, C58, C60, C62, C64, C66, C70, C71, C90",23,Capacitor,100 nF 50 V,KEMET C0603C104K5RACAUTO,Chosen,"3, 4, 5, 6, 7, 8, 10",
+U1,1,Chip or plug,"5 V converter, 0.6 A",TI LMR36506MSC5RPERQ1,Chosen,4,MODE at VCC: constant 2.2 MHz
+"C11, C17, C19, C91",4,Capacitor,100 nF 100 V,KEMET C0603C104K1RACAUTO,Chosen,"4, 10",
+C12,1,Capacitor,1 uF 16 V,KEMET C0805C105K4RACAUTO,Chosen,4,
+L1,1,Coil,6.8 uH,Coilcraft XGL4020-682MEC,Chosen,4,
+"Q2, Q1",2,Transistor,"N-FET, 60 V",onsemi NVTFS5C673NLTAG,Chosen,"4, 10","Q2: S: pins 1 to 3, D: pins 5 to 8. Blocks towards the 5 V side; Q1: S: pins 1 to 3, D: pins 5 to 8"
+"U3, U2",2,Chip or plug,Fast cut-off / Windshield switch,TI LM74502QDDFRQ1,Chosen,"4, 10",
+R15,1,Resistor,36k 0.1 %,Yageo AT0603BRD0736KL,Chosen,4,
+R16,1,Resistor,10.5k 0.1 %,Yageo AT0603BRD0710K5L,Chosen,4,
+"R17, R22, R41, R80, R84, R96",6,Resistor,1k,Yageo AC0603FR-071KL,Chosen,"4, 6, 9, 10",R17: Keeps C18 from slowing the cut-off
+C18,1,Capacitor,33 nF 50 V,KEMET C0603C333K5RACAUTO,Chosen,4,"Slow switch-on, limits the inrush"
+U4,1,Chip or plug,"Precise cut-off, latching",TI TPS3762D02OVDDFRQ1,Chosen,4,
+R18,1,Resistor,57.6k 0.1 %,Yageo AT0603BRD0757K6L,Chosen,4,
+R19,1,Resistor,10k 0.1 %,Yageo AT0603BRD0710KL,Chosen,4,
+R23,1,Resistor,15k,Yageo AC0603FR-0715KL,Chosen,4,
+L2,1,Coil,1.0 uH (LF),Coilcraft XGL4020-102MEC,Chosen,4,
+R26,1,Resistor,0.1,Panasonic ERJ-8BWFR100V,Chosen,4,"Stops the coil from ringing, see WATCHDOG.md"
+"C20, C21, C25, C26, C80, C81, C82, C86",8,Capacitor,22 uF 16 V,KEMET C1210C226K4RACAUTO,Chosen,"4, 9",C80: Remembers 'engaged'; C81: Remembers 'engaged'; C82: Remembers 'engaged'; C86: Remembers 'engaged'
+"R24, R25",2,Resistor,470k,Yageo AC0603FR-07470KL,Chosen,4,R24: High value: an unpowered chip must not pull the divider down; R25: Same
+"C22, C23, C32, C36, C83, C93",6,Capacitor,10 nF 50 V,KEMET C0603C103K5RACAUTO,Chosen,"4, 5, 9, 10",C32: Holds W5 in reset for about 18 ms
+W2,1,Chip or plug,Own 5 V supply,TI TPS7A1650AQDGNRQ1,Chosen,5,Pad to GND
+"C30, C84",2,Capacitor,2.2 uF 100 V,KEMET C1210C225K1RACAUTO,Chosen,"5, 9",
+"C31, C40, C41",3,Capacitor,10 uF 16 V,KEMET C1210C106K4RACAUTO,Chosen,"5, 6",
+W1,1,Chip or plug,"Window watchdog, 5 V monitor",TI TPS3850H50QDRCRQ1,Chosen,5,Pad to GND
+"W3, W5",2,Chip or plug,Latch: relay allowed / Latch: windshield on,TI SN74LVC2G74QDCURQ1,Chosen,5,W5: New. Remembers the plug check when the safety chip dies
+U10,1,Chip or plug,Safety chip,NXP S32K344EHT1MLLST,Chosen,6,"100-pin LQFP. All other pins stay open. V15 straight from 5 V, if the heat permits"
+"C42, C52, C61, C63, C65, C67",6,Capacitor,4.7 uF 16 V,KEMET C0805C475K4RACAUTO,Chosen,"6, 7",
+C51,1,Capacitor,220 nF 16 V,KEMET C0603C224K4RACAUTO,Chosen,6,
+Y1,1,Crystal,"Crystal, 16 MHz, 8 pF",Diodes Inc. XR32H1I016.0000A0Q,"Chosen, order code open",6,"3.2 x 2.5 mm, pins 1 and 3. Pins 2 and 4 to GND"
+"C56, C57",2,Capacitor,12 pF C0G,KEMET C0603C120J5GACAUTO,Chosen,6,
+J3,1,Chip or plug,Programming pads,,Not a part,6,"Pads on the board, closed lid"
+D6,1,Diode,"Status LED, green",ROHM CSL0901ET1C,Chosen,6,
+"U11, U12, U13, U14",4,Chip or plug,Transceiver: Car / Transceiver: Radar / Transceiver: Camera / Transceiver: Windshield link,TI TCAN1051HGDRQ1,Chosen,7,
+"R60, R64, R68, R72",4,Resistor,100k 0.1 %,Yageo AT0603BRD07100KL,Chosen,8,
+"R61, R65, R69, R73",4,Resistor,14.7k 0.1 %,Yageo AT0603BRD0714K7L,Chosen,8,
+"R62, R66, R70, R74",4,Resistor,1.24k 0.1 %,Yageo AT0603BRD071K24L,Chosen,8,
+"R63, R67, R71, R75",4,Resistor,237k 0.1 %,Yageo AT0603BRD07237KL,Chosen,8,
+"U15, U16",2,Chip or plug,"Comparators, CAN high / Comparators, CAN low",TI TLV9022QDGKRQ1,Chosen,8,U15: Low: voltage across the contact; U16: Low: voltage across the contact
+"R76, R77",2,Resistor,4.7k,Yageo AC0603FR-074K7L,Chosen,8,
+R81,1,Resistor,100,Panasonic ERJP08F1000V,Chosen,9,
+R83,1,Resistor,47k,Yageo AC0603FR-0747KL,Chosen,9,
+R85,1,Resistor,330k,Yageo AC0603FR-07330KL,Chosen,9,
+R86,1,Resistor,1M,Yageo AC0603FR-071ML,Chosen,9,
+W4,1,Chip or plug,"Alarm switch, 12 V limiter",TI TPS7A1601AQDGNRQ1,Chosen,9,Pad to GND
+R87,1,Resistor,90.9k,Yageo AC0603FR-0790K9L,Chosen,9,
+LS1,1,Chip or plug,"Sounder, 90 dB at 30 cm",VCC PI-TH22-1235-RK,Chosen,9,
+"R89, R101",2,Resistor,20,Panasonic ERJP08F20R0V,Chosen,9,"R101: With R89: 10 ohm. Two, to share the heat if the sounder is shorted"
+R91,1,Resistor,150k,Yageo AC0603FR-07150KL,Chosen,10,
+R93,1,Resistor,51k,Yageo AC0603FR-0751KL,Chosen,10,
+R94,1,Resistor,10.2k,Yageo AC0603FR-0710K2L,Chosen,10,
+R95,1,Resistor,220k,Yageo AC0603FR-07220KL,Chosen,10,
+Z7,1,Diode,"Zener diode, 10 V",onsemi SZBZX84C10LT1G,Chosen,10,Protects the gate of Q11
+C92,1,Capacitor,22 nF 50 V,KEMET C0603C223K5RACAUTO,Chosen,10,Slow switch-on
+F2,1,Fuse,2 A fast,Bel 0685P2000-01,Chosen,10,Melts before F1
+J2,1,Chip or plug,Windshield cable. Not a USB port,JAE DX07S024XJ1R1100,Chosen,10,

@@ -1,0 +1,52 @@
+Loudness at the driver's ear, datasheet minimum, cabin treated as open air
+  trim and lid take  0 dB: 84 dB at 0.6 m, 83 dB at 0.7 m, 80 dB at 0.9 m
+  trim and lid take  5 dB: 79 dB at 0.6 m, 78 dB at 0.7 m, 75 dB at 0.9 m
+  trim and lid take 10 dB: 74 dB at 0.6 m, 73 dB at 0.7 m, 70 dB at 0.9 m
+  battery at 9 V (8.2 V at the sounder): -3 dB, assuming sound follows voltage
+  ISO 7731, at least 65 dB: worst 70 dB  ok
+  simple rule, 15 dB above all noise, quiet car 64 dB(A): needs 79, has 78  NOT MET
+  simple rule, 15 dB above all noise, Honda CR-V 68 dB(A): needs 83, has 78  NOT MET
+  simple rule, 15 dB above all noise, Porsche 911 GT3 79 dB(A): needs 94, has 78  NOT MET
+  narrow band rule, 13 dB above the noise near 3.5 kHz: met if that noise is below 65 dB (worst placement 57 dB)
+
+Alarm without the safety chip: how long the capacitor keeps it on
+  sounds for at least 3.1 s, must be 3 s  ok
+  silent again after at most 93 s  ok
+  disarm: below 0.1 V after 38 ms; arm: charged after 290 ms  ok
+
+From the fault to the first sound (limit after detection 500 ms; sounder assumed to need 20 ms)
+  safety chip stalls: 54 ms  ok
+  5 V cut off or converter dead, worst trip delay: 24 ms  ok
+  computer dies, the chip sounds the alarm: 95 ms  ok
+
+Sounder supply, battery 13.5 V and load dump 35 V
+  13.5 V: 0.03 W in W4, 2 K warmer
+  35.0 V: 0.67 W in W4, 35 K warmer
+  12.2 V at most at the sounder, limit 16 V; W4 takes 60 V, highest pulse behind D1 47 V  ok
+
+When does it sound?
+  engaged, all well: silent  ok
+  driver brakes: chip disarms, then stops: silent  ok
+  latch trips while not engaged: silent  ok
+  latch trips while engaged: alarm  ok
+  chip without power while engaged: alarm  ok
+  chip calls the alarm: alarm  ok
+
+Start test against one broken part at a time
+  healthy circuit passes  ok
+  sounder open: found at step 'arm, latch still tripped'  ok
+  sounder shorted: found at step 'arm, latch still tripped'  ok
+  W4 dead: found at step 'arm, latch still tripped'  ok
+  W4 always on: found at step 'all off'  ok
+  arm diode open: found at step 'arm, latch still tripped'  ok
+  capacitor open: found at step 'let go of the arm pin'  ok
+  capacitor shorted: found at step 'arm, latch still tripped'  ok
+  disarm transistor open: found at step 'disarm'  ok
+  disarm transistor shorted: found at step 'arm, latch still tripped'  ok
+  latch transistor open: found at step 'latch set, then arm'  ok
+  latch transistor shorted: found at step 'arm, latch still tripped'  ok
+  hold path open: found at step 'arm, latch still tripped'  ok
+  sound path open: found at step 'sound by the chip'  ok
+  current reading stuck at zero: found at step 'arm, latch still tripped'  ok
+
+ALL WITHIN LIMITS, except where the loudness rule says NOT MET

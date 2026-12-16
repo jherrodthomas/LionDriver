@@ -1,0 +1,4 @@
+# Plain git, not LFS: the LFS server is upstream's
+*.png -filter -diff -merge binary
+*.pdf -filter -diff -merge binary
+*.step -diff
