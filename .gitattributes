@@ -28,3 +28,6 @@ docs/liondriver/why/*.pdf -filter -diff -merge binary
 assurance/sim/figures/*.png -filter -diff -merge binary
 assurance/sim/figures/assets/**/*.png -filter -diff -merge binary
 assurance/sim/blender/library/people/*.glb -filter -diff -merge binary
+# MATLAB models (assurance/models/matlab): pictures and the Simulink file are plain binary blobs
+assurance/models/matlab/**/*.png -filter -diff -merge binary
+assurance/models/matlab/**/*.slx binary
