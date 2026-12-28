@@ -1,0 +1,6 @@
+# Made by Simulink and randomRun.m; can be made again
+slprj/
+*.slxc
+*.asv
+*.autosave
+authority/results/*.csv
