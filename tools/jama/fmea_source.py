@@ -80,7 +80,7 @@ def spec(lookups: dict[str, dict[int, int]], commit: str, docs: dict[str, dict] 
           "description": (f"<p><b>Failure mode {e(fm['id'])}:</b> {e(fm['failure_mode'])} ({e(fm['guideword'])})</p>"
                           f"<p><b>Element:</b> {e(fm['element'])} {e(elements.get(fm['element'], {}).get('name', ''))}</p>"
                           f"<p><b>Safety mechanisms:</b></p>{_refs(fm.get('safety_mechanisms'))}" + "".join(note)
-                          + f"<p>Source: {e(a['id'])} rev {e(str(a['revision']))} ({f}.yaml), commit {commit}.</p>"),
+                          + f"<p>Source: {e(a['id'])} rev {e(str(a['revision']))} ({f}.yaml).</p>"),
           f"function_or_performance_standard${FMEA_TYPE}": f"<p>{e(fm['function'])}: {e(fn.get('description', ''))}</p>"
                                                            + (f"<p>Requirements: {e(', '.join(fn['requirements']))}</p>" if fn.get("requirements") else ""),
           f"potential_failure_effect${FMEA_TYPE}": f"<ul>{effects}</ul>",

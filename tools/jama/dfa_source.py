@@ -112,7 +112,7 @@ def overview(d: dict) -> str:
 def spec(commit: str, d: dict | None = None) -> dict:
   d = d or load()
   a = d["analysis"]
-  src = f"<p>Source: {e(a['id'])} rev {e(str(a['revision']))} (dfa.yaml), commit {commit}.</p>"
+  src = f"<p>Source: {e(a['id'])} rev {e(str(a['revision']))} (dfa.yaml).</p>"  # commit on the component page only
   cats = {c["id"]: c for c in d["categories"]}
   dfis_of = {}
   for x in d["dfis"]:

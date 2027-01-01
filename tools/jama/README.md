@@ -8,6 +8,7 @@ tools/jama/sync_jama.py fmea --dry-run   # what would change
 tools/jama/sync_jama.py fmea             # create or update
 tools/jama/sync_jama.py fmea --prune     # also delete rows whose record left the repository
 tools/jama/sync_jama.py dfa              # the dependent failure analysis
+tools/jama/sync_jama.py hatara           # the HATARA interactions and overview
 python3 tools/jama/test_sync.py          # offline tests, run in CI
 ```
 
@@ -19,7 +20,8 @@ of them and the proxy adds the credential.
 
 - Records are matched to Jama items by the ID at the start of the item name (`SFM-001.C1 · …`), so a re-run updates
   items instead of duplicating them. A run with nothing changed in the repository changes nothing in Jama.
-- Fields are compared as Jama stores them (it unescapes HTML entities and drops empty fields).
+- Fields are compared as Jama stores them (it unescapes HTML entities, writes `<br>` as `<br />` and drops empty
+  fields). Only the component page names the commit, so a later run touches only the records that changed.
 - It adds a "Relate" link from a record to every ID it references that exists in the project (another synced record,
   or any item named `<ID> · …` or carrying that external ID). References with no Jama item are listed at the end.
 - It deletes nothing unless `--prune` is given, and then only items inside the sets it syncs.
@@ -30,6 +32,7 @@ of them and the proxy adds the credential.
 |---|---|---|
 | `fmea` | Failure Mode and Effects Analyses (FMEA): System FMEA, Software FMEA, DFMEA, PFMEA | one FMEA item per cause (the worksheet row) |
 | `dfa` | Dependent Failure Analysis (DFA): initiators, measures, open items | one Risk item per DFI, one Safety Mechanism per DM, one Check Item per DOI |
+| `hatara` | Hazard and Threat Analysis and Risk Assessment (HATARA): Safety–Security Interactions | one Risk item per interaction IX-nn |
 
 FMEA mapping ([`fmea_source.py`](fmea_source.py)): S, O and D fill the FMEA type's lookups; Jama computes its own risk
 level and RPN, so the AIAG-VDA Action Priority of the project's rating tables is at the head of each item's notes. The
@@ -44,5 +47,11 @@ accepted and the coupling categories. Initiators link to their measures, open it
 affect. The decomposed `FSR-0xx` are FSC numbers with no Jama item, so they stay text. The fault-tree AND-gate check and
 its shared-resource map (`assurance/08-analyses/dfa`) are not loaded.
 
+HATARA mapping ([`hatara_source.py`](hatara_source.py)), from `assurance/02-concept/hatara/hatara_model.py`: the
+component page is the overview, the hazard × threat matrix (header colour the TARA risk, shaded where WP-C-09 §3 links
+the pair, chips for the interactions that tie both), the interaction table with each card's derived status, then how
+the section follows the HATARA method. Each interaction links to the records it ties that Jama holds; `CSR-C-nn`,
+`DS-nn`, `GAP-nn` and `LS-nn` are not in Jama and stay text.
+
 Not yet loaded: FMEDA (needs a Jama item type with λ, distribution and DC fields, created by a Jama admin), FTA,
-STPA. The HATARA section was built before this loader and moves onto it next.
+STPA.

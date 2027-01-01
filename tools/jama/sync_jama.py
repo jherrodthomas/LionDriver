@@ -2,7 +2,7 @@
 """Sync repository analyses into the Jama project (one way: repository -> Jama).
 
 Usage:
-  tools/jama/sync_jama.py {fmea,dfa} [--dry-run] [--prune]
+  tools/jama/sync_jama.py {fmea,dfa,hatara} [--dry-run] [--prune]
 
   --dry-run  show what would be created or updated, change nothing
   --prune    also delete items in the synced sets whose record no longer exists in the repository
@@ -20,6 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dfa_source
 import fmea_source
+import hatara_source
 from jama_client import JamaClient
 from sync import Syncer
 
@@ -39,18 +40,21 @@ def lookups(client: JamaClient, item_type: int) -> dict[str, dict[int, int]]:
 
 def main(argv=None) -> int:
   ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-  ap.add_argument("source", choices=["fmea", "dfa"])
+  ap.add_argument("source", choices=["fmea", "dfa", "hatara"])
   ap.add_argument("--dry-run", action="store_true")
   ap.add_argument("--prune", action="store_true")
   args = ap.parse_args(argv)
   client = JamaClient(os.environ.get("JAMA_URL", "https://qqxzv.jamacloud.com"))
   project = int(os.environ.get("JAMA_PROJECT", "69"))
   commit = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+  syncer = Syncer(client, project, dry_run=args.dry_run)
   if args.source == "fmea":
     spec = fmea_source.spec(lookups(client, fmea_source.FMEA_TYPE), commit)
-  else:
+  elif args.source == "dfa":
     spec = dfa_source.spec(commit)
-  rep = Syncer(client, project, dry_run=args.dry_run).run(spec, prune=args.prune)
+  else:
+    spec = hatara_source.spec(commit, syncer.index(), project)
+  rep = syncer.run(spec, prune=args.prune)
   print(("dry run: " if args.dry_run else "") + rep.summary())
   if rep.links_missing_target:
     print("link targets not in Jama: " + ", ".join(sorted(rep.links_missing_target)))

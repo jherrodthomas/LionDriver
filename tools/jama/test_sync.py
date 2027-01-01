@@ -7,6 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dfa_source
 import fmea_source
+import hatara_source
 from sync import Syncer, record_id
 
 
@@ -103,6 +104,14 @@ class TestSync(unittest.TestCase):
     rep = Syncer(j, 69, log=lambda *_: None).run(spec)
     self.assertEqual(rep.updated, [])
 
+  def test_br_rewrite_is_not_a_change(self):
+    j = FakeJama()
+    Syncer(j, 69, log=lambda *_: None).run(SPEC)
+    comp = next(i for i in j.items if i["fields"]["name"] == "C")
+    comp["fields"]["description"] = "a<br />b"
+    spec = {**SPEC, "component": {"name": "C", "description": "a<br>b"}}
+    self.assertEqual(Syncer(j, 69, log=lambda *_: None).run(spec).updated, [])
+
   def test_dry_run_writes_nothing(self):
     j = FakeJama()
     Syncer(j, 69, dry_run=True, log=lambda *_: None).run(SPEC)
@@ -142,6 +151,23 @@ class TestDfaSource(unittest.TestCase):
     for x in d["decompositions"]:
       self.assertIn(f">{x['fsr']}</th>", page)
     self.assertEqual(page.count("●"), sum(len(x["decompositions"]) for x in d["dfis"]))
+
+
+class TestHataraSource(unittest.TestCase):
+  def test_records_and_overview(self):
+    hm = hatara_source.m.Model()
+    spec = hatara_source.spec("abc", {"H-01": 7, "IX-01": 8}, 69, hm)
+    recs = spec["sets"][0]["records"]
+    self.assertEqual([r["id"] for r in recs], [ix["id"] for ix in hm.ix])
+    for r in recs:
+      self.assertEqual(record_id(r["fields"]["name"]), r["id"])
+    page = spec["component"]["description"]
+    self.assertEqual(page.count("<h2>Overview</h2>"), 1)
+    self.assertEqual(page.count("<h2>Method</h2>"), 1)
+    for h in hm.hz:
+      self.assertIn(f"{h}", page)
+    self.assertIn('href="https://qqxzv.jamacloud.com/perspective.req#/items/7?projectId=69">H-01</a>', page)
+    self.assertNotIn("items/None", page)
 
 
 if __name__ == "__main__":

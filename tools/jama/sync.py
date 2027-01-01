@@ -42,11 +42,12 @@ class Report:
 
 
 def _norm(v):
-  """Compare values as Jama stores them: it unescapes entities such as &#x27; in rich text and drops empty fields."""
+  """Compare values as Jama stores them: it unescapes entities such as &#x27; in rich text, writes <br> as <br />
+  and drops empty fields."""
   if v is None:
     return ""
   if isinstance(v, str):
-    return re.sub(r"\s+", " ", html.unescape(v)).strip()
+    return re.sub(r"<br\s*/?>", "<br />", re.sub(r"\s+", " ", html.unescape(v))).strip()
   return v
 
 
