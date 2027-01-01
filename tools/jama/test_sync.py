@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import dfa_source
 import fmea_source
 from sync import Syncer, record_id
 
@@ -121,6 +122,26 @@ class TestFmeaSource(unittest.TestCase):
         self.assertEqual(record_id(r["fields"]["name"]), r["id"])
         self.assertLessEqual(len(r["fields"]["name"]), 250)
         self.assertIn("Action priority", r["fields"]["notesadditional$156"])
+
+
+class TestDfaSource(unittest.TestCase):
+  def test_records_links_and_matrix(self):
+    d = dfa_source.load()
+    spec = dfa_source.spec("abc", d)
+    ids = {s["key"]: [r["id"] for r in s["records"]] for s in spec["sets"]}
+    self.assertEqual(ids["DFI"], [x["id"] for x in d["dfis"]])
+    self.assertEqual(ids["DM"], [x["id"] for x in d["measures"]])
+    self.assertEqual(ids["DOI"], [x["id"] for x in d["open_items"]])
+    known = {i for v in ids.values() for i in v}
+    for s in spec["sets"]:
+      for r in s["records"]:
+        self.assertEqual(record_id(r["fields"]["name"]), r["id"])
+        self.assertLessEqual(len(r["fields"]["name"]), 250)
+        self.assertTrue(set(r["links"]) <= known, f"{r['id']} links outside the DFA: {set(r['links']) - known}")
+    page = spec["component"]["description"]
+    for x in d["decompositions"]:
+      self.assertIn(f">{x['fsr']}</th>", page)
+    self.assertEqual(page.count("●"), sum(len(x["decompositions"]) for x in d["dfis"]))
 
 
 if __name__ == "__main__":

@@ -7,6 +7,7 @@ repository stays the source of truth: every section the loader writes says so, a
 tools/jama/sync_jama.py fmea --dry-run   # what would change
 tools/jama/sync_jama.py fmea             # create or update
 tools/jama/sync_jama.py fmea --prune     # also delete rows whose record left the repository
+tools/jama/sync_jama.py dfa              # the dependent failure analysis
 python3 tools/jama/test_sync.py          # offline tests, run in CI
 ```
 
@@ -28,6 +29,7 @@ of them and the proxy adds the credential.
 | Source | Jama section | Rows |
 |---|---|---|
 | `fmea` | Failure Mode and Effects Analyses (FMEA): System FMEA, Software FMEA, DFMEA, PFMEA | one FMEA item per cause (the worksheet row) |
+| `dfa` | Dependent Failure Analysis (DFA): initiators, measures, open items | one Risk item per DFI, one Safety Mechanism per DM, one Check Item per DOI |
 
 FMEA mapping ([`fmea_source.py`](fmea_source.py)): S, O and D fill the FMEA type's lookups; Jama computes its own risk
 level and RPN, so the AIAG-VDA Action Priority of the project's rating tables is at the head of each item's notes. The
@@ -36,5 +38,11 @@ failure mode's rows, to the WP-C-03 hazards through [`hara-mapping.yaml`](../../
 and to the function's requirements where Jama has them. The FMEA requirements `FSR-0xx` come from `fsc.yaml` and have
 no counterpart among the WP-C-04 `FSR-NN.NN` in Jama, so they stay text.
 
-Not yet loaded: FMEDA (needs a Jama item type with λ, distribution and DC fields, created by a Jama admin), DFA, FTA,
+DFA mapping ([`dfa_source.py`](dfa_source.py)), from `dfa.yaml`: the component page is the overview, a matrix of the
+ASIL decompositions against the initiators, coloured by each initiator's assessment, then why each decomposition is not
+accepted and the coupling categories. Initiators link to their measures, open items to the measures and initiators they
+affect. The decomposed `FSR-0xx` are FSC numbers with no Jama item, so they stay text. The fault-tree AND-gate check and
+its shared-resource map (`assurance/08-analyses/dfa`) are not loaded.
+
+Not yet loaded: FMEDA (needs a Jama item type with λ, distribution and DC fields, created by a Jama admin), FTA,
 STPA. The HATARA section was built before this loader and moves onto it next.
