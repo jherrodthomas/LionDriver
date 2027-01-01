@@ -293,6 +293,7 @@ jobs:
         python3 assurance/08-analyses/figures/test_fta_fmea_figures.py
         python3 tools/safety/fmea_review_xlsx.py --check
         python3 tools/safety/test_fmea_review_xlsx.py
+        python3 tools/jama/test_sync.py
     - name: Fault tree AND gates against the WP-A-03 claims and shared resources (and its tests)
       run: |
         python3 assurance/08-analyses/dfa/dfa_gates.py --check

@@ -1,0 +1,40 @@
+# Jama loader
+
+One-way sync of the repository's analysis records into the LionDriver Jama project (Jama Connect REST v1). The
+repository stays the source of truth: every section the loader writes says so, and edits made in Jama do not come back.
+
+```bash
+tools/jama/sync_jama.py fmea --dry-run   # what would change
+tools/jama/sync_jama.py fmea             # create or update
+tools/jama/sync_jama.py fmea --prune     # also delete rows whose record left the repository
+python3 tools/jama/test_sync.py          # offline tests, run in CI
+```
+
+`JAMA_URL` (default `https://qqxzv.jamacloud.com`) and `JAMA_PROJECT` (default 69) choose the target. Set `JAMA_USER` and
+`JAMA_PASSWORD`, or `JAMA_TOKEN`; in a Claude Code cloud session with a saved network secret for the Jama host, set none
+of them and the proxy adds the credential.
+
+## What it does
+
+- Records are matched to Jama items by the ID at the start of the item name (`SFM-001.C1 · …`), so a re-run updates
+  items instead of duplicating them. A run with nothing changed in the repository changes nothing in Jama.
+- Fields are compared as Jama stores them (it unescapes HTML entities and drops empty fields).
+- It adds a "Relate" link from a record to every ID it references that exists in the project (another synced record,
+  or any item named `<ID> · …` or carrying that external ID). References with no Jama item are listed at the end.
+- It deletes nothing unless `--prune` is given, and then only items inside the sets it syncs.
+
+## Sources
+
+| Source | Jama section | Rows |
+|---|---|---|
+| `fmea` | Failure Mode and Effects Analyses (FMEA): System FMEA, Software FMEA, DFMEA, PFMEA | one FMEA item per cause (the worksheet row) |
+
+FMEA mapping ([`fmea_source.py`](fmea_source.py)): S, O and D fill the FMEA type's lookups; Jama computes its own risk
+level and RPN, so the AIAG-VDA Action Priority of the project's rating tables is at the head of each item's notes. The
+mitigated S/O/D are the revised ratings of a completed action, where the analysis records them. Links go to the linked
+failure mode's rows, to the WP-C-03 hazards through [`hara-mapping.yaml`](../../assurance/08-analyses/fmea/hara-mapping.yaml),
+and to the function's requirements where Jama has them. The FMEA requirements `FSR-0xx` come from `fsc.yaml` and have
+no counterpart among the WP-C-04 `FSR-NN.NN` in Jama, so they stay text.
+
+Not yet loaded: FMEDA (needs a Jama item type with λ, distribution and DC fields, created by a Jama admin), DFA, FTA,
+STPA. The HATARA section was built before this loader and moves onto it next.
