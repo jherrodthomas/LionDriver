@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Tests for the Jama sync: an in-memory fake Jama, no network."""
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -7,6 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dfa_source
 import fmea_source
+import fta_source
 import hatara_source
 from sync import Syncer, record_id
 
@@ -168,6 +170,26 @@ class TestHataraSource(unittest.TestCase):
       self.assertIn(f"{h}", page)
     self.assertIn('href="https://qqxzv.jamacloud.com/perspective.req#/items/7?projectId=69">H-01</a>', page)
     self.assertNotIn("items/None", page)
+
+
+class TestFtaSource(unittest.TestCase):
+  def test_one_item_per_node_and_links(self):
+    trees, solver, fmap = fta_source.load()
+    spec = fta_source.spec("abc", (trees, solver, fmap))
+    self.assertEqual([s["name"] for s in spec["sets"]], [f"SG-0{i} fault tree" for i in range(1, 9)])
+    ids = [r["id"] for s in spec["sets"] for r in s["records"]]
+    self.assertEqual(len(ids), len(set(ids)))
+    known = set(ids)
+    for s in spec["sets"]:
+      for r in s["records"]:
+        self.assertEqual(record_id(r["fields"]["name"]), r["id"])
+        tree_links = [t for t in r["links"] if re.match(r"^(TE|G|BE|UE)", t)]
+        self.assertTrue(set(tree_links) <= known, f"{r['id']}: {set(tree_links) - known}")
+    for t in trees:
+      n = len(solver.cut_sets(t.root))
+      set_page = next(s for s in spec["sets"] if s["name"].startswith(t.goal))["description"]
+      self.assertIn(f"{n} minimal cut sets", set_page)
+      self.assertEqual(set_page.count("<tr><td>"), n)
 
 
 if __name__ == "__main__":

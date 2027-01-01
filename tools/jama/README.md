@@ -9,6 +9,7 @@ tools/jama/sync_jama.py fmea             # create or update
 tools/jama/sync_jama.py fmea --prune     # also delete rows whose record left the repository
 tools/jama/sync_jama.py dfa              # the dependent failure analysis
 tools/jama/sync_jama.py hatara           # the HATARA interactions and overview
+tools/jama/sync_jama.py fta              # the fault trees of WP-A-04
 python3 tools/jama/test_sync.py          # offline tests, run in CI
 ```
 
@@ -32,6 +33,7 @@ of them and the proxy adds the credential.
 |---|---|---|
 | `fmea` | Failure Mode and Effects Analyses (FMEA): System FMEA, Software FMEA, DFMEA, PFMEA | one FMEA item per cause (the worksheet row) |
 | `dfa` | Dependent Failure Analysis (DFA): initiators, measures, open items | one Risk item per DFI, one Safety Mechanism per DM, one Check Item per DOI |
+| `fta` | Fault Tree Analysis (FTA): one set per safety goal's tree | one Risk item per top event, gate and event |
 | `hatara` | Hazard and Threat Analysis and Risk Assessment (HATARA): Safety–Security Interactions | one Risk item per interaction IX-nn |
 
 FMEA mapping ([`fmea_source.py`](fmea_source.py)): S, O and D fill the FMEA type's lookups; Jama computes its own risk
@@ -53,5 +55,10 @@ the pair, chips for the interactions that tie both), the interaction table with 
 the section follows the HATARA method. Each interaction links to the records it ties that Jama holds; `CSR-C-nn`,
 `DS-nn`, `GAP-nn` and `LS-nn` are not in Jama and stay text.
 
-Not yet loaded: FMEDA (needs a Jama item type with λ, distribution and DC fields, created by a Jama admin), FTA,
-STPA.
+FTA mapping ([`fta_source.py`](fta_source.py)), from the text trees of WP-A-04 through `fta_diagrams.py` and
+`fta_cutsets.py`: the component page is the overview, per goal its size and its minimal cut sets by number of basic
+events, with the single points; each set's page lists its tree's computed minimal cut sets. Gates link to their inputs
+(a transfer to the gate it names, in whichever tree defines it), each top event to its safety goal, and events and
+gates to the FMEA causes that realise them (`fta-fmea-map.yaml`).
+
+Not yet loaded: FMEDA (needs a Jama item type with λ, distribution and DC fields, created by a Jama admin), STPA.
