@@ -21,6 +21,9 @@ sys.path.insert(0, str(FTA))
 import fta_cutsets as fc
 import fta_diagrams as fd
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fmea_source import causes_by_mode
+
 RISK = 204
 FUNCTIONAL_SAFETY = 1003  # risk_category$204 option
 REPO = "https://github.com/jherrodthomas/LionDriver/blob/liondriver-dev"
@@ -65,16 +68,6 @@ def load():
   solver.finish()
   fmap = yaml.safe_load((ROOT / "assurance/08-analyses/fta-fmea-map.yaml").read_text(encoding="utf-8"))
   return trees, solver, fmap
-
-
-def _fmea_causes() -> dict[str, list[str]]:
-  """FMEA failure mode ID -> its cause IDs (the Jama FMEA items are one per cause)."""
-  out = {}
-  for f in ("system-fmea", "sw-fmea", "dfmea", "pfmea"):
-    d = yaml.safe_load((ROOT / f"assurance/08-analyses/fmea/analyses/{f}.yaml").read_text(encoding="utf-8"))
-    for fm in d["failure_modes"]:
-      out[fm["id"]] = [c["id"] for c in fm.get("causes", [])]
-  return out
 
 
 def _order_cells(cuts) -> str:
@@ -128,7 +121,7 @@ def _cut_table(t, solver) -> str:
 
 def spec(commit: str, data=None) -> dict:
   trees, solver, fmap = data or load()
-  causes = _fmea_causes()
+  causes = causes_by_mode()
   mapped = {x["id"]: x for x in fmap.get("events", []) + fmap.get("gates", [])}
   asils = fd.goal_asils()
   sheets = {t.goal: len(fd.paginate(t)) for t in trees}

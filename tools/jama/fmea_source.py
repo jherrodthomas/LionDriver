@@ -42,6 +42,12 @@ def hazard_map() -> dict[str, list[str]]:
   return {row["second"]: row["wp_c03"] for row in d["hazards"]}
 
 
+def causes_by_mode(docs: dict[str, dict] | None = None) -> dict[str, list[str]]:
+  """FMEA failure mode ID -> its cause IDs (the Jama FMEA items are one per cause), for other analyses' links."""
+  docs = docs or load()
+  return {fm["id"]: [c["id"] for c in fm.get("causes", [])] for d in docs.values() for fm in d["failure_modes"]}
+
+
 def load() -> dict[str, dict]:
   return {f: yaml.safe_load((ANALYSES / f"{f}.yaml").read_text(encoding="utf-8")) for f, _, _ in FILES}
 

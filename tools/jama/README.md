@@ -10,6 +10,7 @@ tools/jama/sync_jama.py fmea --prune     # also delete rows whose record left th
 tools/jama/sync_jama.py dfa              # the dependent failure analysis
 tools/jama/sync_jama.py hatara           # the HATARA interactions and overview
 tools/jama/sync_jama.py fta              # the fault trees of WP-A-04
+tools/jama/sync_jama.py stpa             # the STPA of WP-A-05
 python3 tools/jama/test_sync.py          # offline tests, run in CI
 ```
 
@@ -34,6 +35,7 @@ of them and the proxy adds the credential.
 | `fmea` | Failure Mode and Effects Analyses (FMEA): System FMEA, Software FMEA, DFMEA, PFMEA | one FMEA item per cause (the worksheet row) |
 | `dfa` | Dependent Failure Analysis (DFA): initiators, measures, open items | one Risk item per DFI, one Safety Mechanism per DM, one Check Item per DOI |
 | `fta` | Fault Tree Analysis (FTA): one set per safety goal's tree | one Risk item per top event, gate and event |
+| `stpa` | System-Theoretic Process Analysis (STPA): UCAs, loss scenarios, controller constraints, control actions and feedback | one Risk item per UCA and per loss scenario, one Text item per constraint, control action and feedback |
 | `hatara` | Hazard and Threat Analysis and Risk Assessment (HATARA): Safety–Security Interactions | one Risk item per interaction IX-nn |
 
 FMEA mapping ([`fmea_source.py`](fmea_source.py)): S, O and D fill the FMEA type's lookups; Jama computes its own risk
@@ -61,4 +63,11 @@ events, with the single points; each set's page lists its tree's computed minima
 (a transfer to the gate it names, in whichever tree defines it), each top event to its safety goal, and events and
 gates to the FMEA causes that realise them (`fta-fmea-map.yaml`).
 
-Not yet loaded: FMEDA (needs a Jama item type with λ, distribution and DC fields, created by a Jama admin), STPA.
+STPA mapping ([`stpa_source.py`](stpa_source.py)), from WP-A-05 and `stpa-map.yaml` through the repository's
+`fig_a05_stpa.py`: the component page is the overview, the controller × UCA-type matrix with each UCA coloured by the
+worst status of its loss scenarios, then the losses, hazards (with UCA and scenario counts), system-level constraints
+and controllers. The STPA hazards are the HARA hazards, so they link to the WP-C-03 hazard items (H-STPA-1 is H-09)
+and are not loaded again. Loss scenarios link to their UCAs, hazards, fault-tree events, the FMEA causes of their
+failure modes and their TSRs; UCAs to their hazards and the UCA they refine; constraints to their UCAs.
+
+Not yet loaded: FMEDA (needs a Jama item type with λ, distribution and DC fields, created by a Jama admin).

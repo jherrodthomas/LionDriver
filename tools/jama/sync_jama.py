@@ -2,7 +2,7 @@
 """Sync repository analyses into the Jama project (one way: repository -> Jama).
 
 Usage:
-  tools/jama/sync_jama.py {fmea,dfa,hatara,fta} [--dry-run] [--prune]
+  tools/jama/sync_jama.py {fmea,dfa,hatara,fta,stpa} [--dry-run] [--prune]
 
   --dry-run  show what would be created or updated, change nothing
   --prune    also delete items in the synced sets whose record no longer exists in the repository
@@ -22,6 +22,7 @@ import dfa_source
 import fmea_source
 import fta_source
 import hatara_source
+import stpa_source
 from jama_client import JamaClient
 from sync import Syncer
 
@@ -41,7 +42,7 @@ def lookups(client: JamaClient, item_type: int) -> dict[str, dict[int, int]]:
 
 def main(argv=None) -> int:
   ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-  ap.add_argument("source", choices=["fmea", "dfa", "hatara", "fta"])
+  ap.add_argument("source", choices=["fmea", "dfa", "hatara", "fta", "stpa"])
   ap.add_argument("--dry-run", action="store_true")
   ap.add_argument("--prune", action="store_true")
   args = ap.parse_args(argv)
@@ -55,6 +56,8 @@ def main(argv=None) -> int:
     spec = dfa_source.spec(commit)
   elif args.source == "fta":
     spec = fta_source.spec(commit)
+  elif args.source == "stpa":
+    spec = stpa_source.spec(commit)
   else:
     spec = hatara_source.spec(commit, syncer.index(), project)
   rep = syncer.run(spec, prune=args.prune)

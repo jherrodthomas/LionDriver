@@ -10,6 +10,7 @@ import dfa_source
 import fmea_source
 import fta_source
 import hatara_source
+import stpa_source
 from sync import Syncer, record_id
 
 
@@ -190,6 +191,23 @@ class TestFtaSource(unittest.TestCase):
       set_page = next(s for s in spec["sets"] if s["name"].startswith(t.goal))["description"]
       self.assertIn(f"{n} minimal cut sets", set_page)
       self.assertEqual(set_page.count("<tr><td>"), n)
+
+
+class TestStpaSource(unittest.TestCase):
+  def test_records_links_and_matrix(self):
+    S = stpa_source.load()
+    spec = stpa_source.spec("abc", S)
+    ids = {s["key"]: [r["id"] for r in s["records"]] for s in spec["sets"]}
+    self.assertEqual(sorted(ids["UCA"]), sorted(S.ucas))
+    self.assertEqual(sorted(ids["LS"]), sorted(S.scen))
+    for s in spec["sets"]:
+      for r in s["records"]:
+        self.assertEqual(record_id(r["fields"]["name"]), r["id"])
+        self.assertLessEqual(len(r["fields"]["name"]), 250)
+        self.assertNotIn("H-STPA-1", r["links"])   # linked as H-09, the HARA hazard Jama holds
+    page = spec["component"]["description"]
+    for uid in S.ucas:
+      self.assertIn(f">{uid}</span>", page)
 
 
 if __name__ == "__main__":
